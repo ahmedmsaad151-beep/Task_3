@@ -5,7 +5,7 @@ namespace Task_3
 {
     class Student
     {
-        //int studentId;
+        
         public int StudentId { get; set; }
         public string studentName { get; set; }
         public int Age { get; set; }
@@ -30,7 +30,7 @@ namespace Task_3
         }
         public string print_Details_Student()
         {
-            return studentName + " " + Age.ToString() + " " + StudentId.ToString();
+            return "Name: "studentName + " " +"Age: " Age.ToString() + " " +"id: " StudentId.ToString();
         }
     }
     ////////////
@@ -50,7 +50,7 @@ namespace Task_3
         public string print_Details_Instructor()
         {
 
-            return InstructorName + " " + specialization + " " + InstructorId.ToString();
+            return "Name: "InstructorName + " " + "specialization: " specialization + " " + "id: "InstructorId.ToString();
 
         }
 
@@ -75,13 +75,13 @@ namespace Task_3
 
         {
 
-            return title + " " + CourseId.ToString() + " " + instructor.InstructorName;
+            return "Title: "title + " " + "CourseId: "CourseId.ToString() + " " +"IntructorName: " instructor.InstructorName;
 
         }
 
     }
     //////////////////
-    class StudentManger
+    class StudentManger 
     {
         public List<Student> Students = new List<Student>();
         public List<Course> Courses = new List<Course>();
@@ -171,7 +171,7 @@ namespace Task_3
 
         }
         //// 
-        public Course FindCourse(int course_id)
+        public Course FindCourse(int course_id) // search by id
         {
 
             foreach (Course course in Courses)
@@ -188,7 +188,7 @@ namespace Task_3
         }
         ////
         /// //////////////////////////////////////////////////////////////////////
-        public Course Find_Course(string course_Name)
+        public Course Find_Course(string course_Name) //search by name
         {
 
             foreach (Course course in Courses)
@@ -273,9 +273,7 @@ namespace Task_3
                     Console.Write(" Enter Student_Age: ");
                     int age = Convert.ToInt32(Console.ReadLine());
                     Student s = new Student(name, age, id);
-                    //s.studentName = name;
-                    s.StudentId = id;
-                    //s.Age = age;
+                    
                     manger.AddStudent(s);
                     Console.WriteLine("Student added");
                 }
@@ -435,7 +433,7 @@ namespace Task_3
                     Course c = manger.Find_Course(name);
                     if (c!=null)
                     {
-                        Console.WriteLine(c.instructor.InstructorName);
+                        Console.WriteLine($"InstructorName: { c.instructor.InstructorName}");
 
 
                     }
