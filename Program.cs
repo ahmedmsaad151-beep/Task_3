@@ -28,9 +28,21 @@ namespace Task_3
 
 
         }
+        public bool IsEnrolled(int courseid)
+        {
+            foreach(Course course in Courses)
+            {
+                if(course.CourseId == courseid)
+                {
+                    return true;
+                }
+            }
+            return false;
+
+        }
         public string print_Details_Student()
         {
-            return "Name: "studentName + " " +"Age: " Age.ToString() + " " +"id: " StudentId.ToString();
+            return "Name: " +studentName + " ,Age: " + Age.ToString() + " ,id: " + StudentId.ToString();
         }
     }
     ////////////
@@ -50,7 +62,7 @@ namespace Task_3
         public string print_Details_Instructor()
         {
 
-            return "Name: "InstructorName + " " + "specialization: " specialization + " " + "id: "InstructorId.ToString();
+            return "Name: " + InstructorName + " ,specialization: " + specialization + " ,id: " + InstructorId.ToString();
 
         }
 
@@ -75,7 +87,7 @@ namespace Task_3
 
         {
 
-            return "Title: "title + " " + "CourseId: "CourseId.ToString() + " " +"IntructorName: " instructor.InstructorName;
+            return "Title: "+title + " ,CourseId: "+CourseId.ToString() + " ,IntructorName: " + instructor.InstructorName;
 
         }
 
@@ -234,6 +246,20 @@ namespace Task_3
             {
                 return false;
             }
+        }
+        public bool Check_Enroll_Student_In_Course(int studentid, int courseid)
+        {
+            Student student = FindStudent(studentid);
+            Course course = FindCourse(courseid);
+            if (student != null && course != null)
+            {
+
+                return student.IsEnrolled(courseid);
+            }
+            
+            
+                return false;
+            
         }
     }
 
@@ -437,6 +463,10 @@ namespace Task_3
 
 
                     }
+                    else
+                    {
+                        Console.WriteLine("Instrctor is Not listed");
+                    }
 
                 }
                 ////////////////// check if the student enrolled in specific course 
@@ -446,7 +476,7 @@ namespace Task_3
                     int s_id = Convert.ToInt32(Console.ReadLine());
                     Console.Write("Enter Course_id: ");
                     int c_id = Convert.ToInt32(Console.ReadLine());
-                   if(manger.Enroll_Student_In_Course(s_id, c_id))
+                   if(manger.Check_Enroll_Student_In_Course(s_id, c_id))
                     {
 
                         Console.WriteLine("Student is enrolled in this course");
