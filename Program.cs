@@ -5,7 +5,7 @@ namespace Task_3
 {
     class Student
     {
-        
+
         public int StudentId { get; set; }
         public string studentName { get; set; }
         public int Age { get; set; }
@@ -30,9 +30,9 @@ namespace Task_3
         }
         public bool IsEnrolled(int courseid)
         {
-            foreach(Course course in Courses)
+            foreach (Course course in Courses)
             {
-                if(course.CourseId == courseid)
+                if (course.CourseId == courseid)
                 {
                     return true;
                 }
@@ -42,7 +42,7 @@ namespace Task_3
         }
         public string print_Details_Student()
         {
-            return "Name: " +studentName + " ,Age: " + Age.ToString() + " ,id: " + StudentId.ToString();
+            return "Name: " + studentName + " ,Age: " + Age.ToString() + " ,id: " + StudentId.ToString();
         }
     }
     ////////////
@@ -87,13 +87,13 @@ namespace Task_3
 
         {
 
-            return "Title: "+title + " ,CourseId: "+CourseId.ToString() + " ,IntructorName: " + instructor.InstructorName;
+            return "Title: " + title + " ,CourseId: " + CourseId.ToString() + " ,IntructorName: " + instructor.InstructorName;
 
         }
 
     }
     //////////////////
-    class StudentManger 
+    class StudentManger
     {
         public List<Student> Students = new List<Student>();
         public List<Course> Courses = new List<Course>();
@@ -220,7 +220,7 @@ namespace Task_3
         //////////////// 
         public Instructor FindInstructor(int Instructor_id)
         {
-            
+
             foreach (Instructor instructor in instructors)
             {
                 if (instructor.InstructorId == Instructor_id)
@@ -256,10 +256,10 @@ namespace Task_3
 
                 return student.IsEnrolled(courseid);
             }
-            
-            
-                return false;
-            
+
+
+            return false;
+
         }
     }
 
@@ -299,7 +299,7 @@ namespace Task_3
                     Console.Write(" Enter Student_Age: ");
                     int age = Convert.ToInt32(Console.ReadLine());
                     Student s = new Student(name, age, id);
-                    
+
                     manger.AddStudent(s);
                     Console.WriteLine("Student added");
                 }
@@ -314,11 +314,6 @@ namespace Task_3
                     Console.Write(" Enter Instructor_specialization: ");
                     string specialization_ = Console.ReadLine();
                     Instructor I = new Instructor(id, name, specialization_);
-                    I.InstructorName = name;
-                    I.InstructorId = id;
-                    I.specialization = specialization_;
-
-                    // StudentManger I1 = new StudentManger();
                     manger.instructors.Add(I);
                     Console.WriteLine("Instructor added");
                 }
@@ -457,9 +452,9 @@ namespace Task_3
                     Console.Write("Enter Course_name :");
                     string name = Console.ReadLine();
                     Course c = manger.Find_Course(name);
-                    if (c!=null)
+                    if (c != null)
                     {
-                        Console.WriteLine($"InstructorName: { c.instructor.InstructorName}");
+                        Console.WriteLine($"InstructorName: {c.instructor.InstructorName}");
 
 
                     }
@@ -476,7 +471,7 @@ namespace Task_3
                     int s_id = Convert.ToInt32(Console.ReadLine());
                     Console.Write("Enter Course_id: ");
                     int c_id = Convert.ToInt32(Console.ReadLine());
-                   if(manger.Check_Enroll_Student_In_Course(s_id, c_id))
+                    if (manger.Check_Enroll_Student_In_Course(s_id, c_id))
                     {
 
                         Console.WriteLine("Student is enrolled in this course");
@@ -487,7 +482,7 @@ namespace Task_3
                     {
                         Console.WriteLine("Student is not enrolled in this course");
                     }
-                    
+
                 }
                 /////////////////
                 else if (choice == 12)  /// Exit
